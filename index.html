@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6feb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fitness">
+<title>Family Fitness Challenge</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Family Fitness Challenge</h1>
+  <nav class="tabs" id="tabs">
+    <button data-view="today" class="on">Today</button>
+    <button data-view="family">Family</button>
+    <button data-view="history">History</button>
+    <button data-view="settings">Settings</button>
+  </nav>
+</header>
+
+<div class="people" id="people"></div>
+
+<main>
+  <!-- TODAY -->
+  <section id="view-today" class="view on">
+    <div class="datebar">
+      <button class="icon" id="prevDay" aria-label="Previous day">‹</button>
+      <div class="datebox">
+        <input type="date" id="dateInput">
+        <div class="daynum" id="dayNum"></div>
+      </div>
+      <button class="icon" id="nextDay" aria-label="Next day">›</button>
+    </div>
+    <div id="exerciseCards"></div>
+  </section>
+
+  <!-- FAMILY -->
+  <section id="view-family" class="view">
+    <h2>Today's scoreboard</h2>
+    <div id="familyBoard"></div>
+    <h2>Challenge totals</h2>
+    <div id="familyTotals"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="view">
+    <div id="historyStats" class="stats"></div>
+    <div class="calhead">
+      <button class="icon" id="prevMonth" aria-label="Previous month">‹</button>
+      <h2 id="monthLabel"></h2>
+      <button class="icon" id="nextMonth" aria-label="Next month">›</button>
+    </div>
+    <div class="legend"><span class="sw done"></span> goal met <span class="sw part"></span> some work <span class="sw none"></span> nothing logged</div>
+    <div id="calendar" class="calendar"></div>
+    <h2>Recent days</h2>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view">
+    <h2>Challenge</h2>
+    <label class="row">Challenge starts on
+      <input type="date" id="startDate">
+    </label>
+    <p class="hint">Day 1 is the start date. A "day number" goal uses this count, so on day 12 the goal is 12.</p>
+
+    <h2>People</h2>
+    <div id="peopleEditor"></div>
+    <button class="btn" id="addPerson">+ Add a person</button>
+
+    <h2>Backup</h2>
+    <p class="hint">Progress is saved on this device in this browser. Export a backup now and then, or to move your data to another phone.</p>
+    <div class="btnrow">
+      <button class="btn" id="exportBtn">Export backup</button>
+      <label class="btn">Import backup<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+</main>
+
+<!-- Stopwatch overlay -->
+<div class="overlay" id="swOverlay" hidden>
+  <div class="swbox">
+    <div class="swtitle" id="swTitle"></div>
+    <div class="swgoal" id="swGoal"></div>
+    <div class="swtime" id="swTime">0:00.0</div>
+    <div class="swbar"><div id="swBar"></div></div>
+    <div class="btnrow center">
+      <button class="btn big go" id="swStart">Start</button>
+      <button class="btn big" id="swReset">Reset</button>
+    </div>
+    <div class="btnrow center">
+      <button class="btn primary" id="swSave" disabled>Save as a set</button>
+      <button class="btn ghost" id="swClose">Close</button>
+    </div>
+    <label class="check"><input type="checkbox" id="swCountdown" checked> 3-second countdown before start</label>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<template id="tplCard">
+  <div class="card">
+    <div class="cardhead">
+      <div>
+        <div class="exname"></div>
+        <div class="goal"></div>
+      </div>
+      <div class="total"><span class="totnum"></span><small class="totunit"></small></div>
+    </div>
+    <div class="progress"><div></div></div>
+    <div class="sets"></div>
+    <div class="quick"></div>
+    <div class="custom">
+      <input type="number" inputmode="numeric" min="1" class="customIn" placeholder="Reps">
+      <button class="btn primary addSet">Add set</button>
+    </div>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
